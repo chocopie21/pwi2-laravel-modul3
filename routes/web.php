@@ -1,41 +1,31 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman Utama / Beranda
 Route::get('/', function () {
     return view('pages.beranda');
 });
 
-// Rute Soal 1
-Route::get('/profil', function () {
-    return view('pages.profil');
-});
-
-// Rute Soal 2
-Route::get('/home', function () {
-    return view('pages.home', [
-        'nim' => '707082400040'
-    ]);
-});
-
-// Halaman About (dengan passing data status)
 Route::get('/about', function () {
     return view('pages.about', [
-        'nama'   => 'Ahmad Nafi Maulana Hamim',
-        'nim'    => '707082400040',
-        'kelas'  => 'TRM 48 03',
-        'status' => 'Aktif',
+        'nama'  => 'Ahmad Nafi Maulana Hamim',
+        'kelas' => '48-03',
+        'nim'   => '707082400040',
     ]);
 });
 
-// Halaman Profile Integrasi
-Route::get('/profile', function () {
-    return view('pages.profile', [
-        'nama'   => 'Ahmad Nafi Maulana Hamim',
-        'nim'    => '707082400040',
-        'kelas'  => 'TRM 48 03',
-        'prodi'  => 'Teknologi Rekayasa Multimedia',
-        'status' => 'Aktif',
-    ]);
-});
+Route::view('/contact', 'pages.contact');
+
+// Routing CRUD Product
+Route::get('/product', [ProductController::class, 'index']);
+Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
+Route::post('/product', [ProductController::class, 'store']);
+Route::get('/product/{id}', [ProductController::class, 'show']);
+Route::get('/product/{id}/edit', [ProductController::class, 'edit']);
+Route::put('/product/{id}', [ProductController::class, 'update']);
+Route::delete('/product/{id}', [ProductController::class, 'destroy']);
+
+// Resource Routing Category
+Route::resource('/category', CategoryController::class);
